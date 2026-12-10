@@ -15,7 +15,7 @@ class Scene
 public:
 	Scene() = default;
 
-	void Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples);
+	void Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples = 1);
 	void AddObjct(std::unique_ptr<Object> object);
 
 private:

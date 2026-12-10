@@ -10,7 +10,7 @@ bool Sphere::Hit(const Ray& ray, float tMin, float tMax, HitRecord& hit) const
 
     // set hit parameters
     hit.t = t;
-    hit.point = ray.at(t);
+    hit.point = ray.At(t);
     hit.normal = (hit.point - m_position) / m_radius;
     hit.color = m_color;
 

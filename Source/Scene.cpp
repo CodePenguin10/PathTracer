@@ -13,9 +13,13 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
 	{
 		for (int x = 0; x < framebuffer.GetWidth(); x++)
 		{
-			glm::vec3 color{ 0.0f };
+			// accumulate the color contributions for this pixel
+			glm::vec3 color{ 0.0f, 0.0f, 0.0f };
 			for (size_t i = 0; i < numSamples; i++)
 			{
+				// get a random location within the pixel for this sample
+				glm::vec2 offset{ Random::getFloat(), Random::GetFloat() };
+
 				// convert pixels to normalized uv coordinates
 				float u = (x + 0.5f) / framebuffer.GetWidth();
 				float v = 1 - ((y + 0.5f) / framebuffer.GetHeight());
@@ -36,10 +40,6 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
 	}
 }
 
-void Scene::AddObjct(std::unique_ptr<Object> object)
-{
-	m_objects.push_back(std::move(object));
-}
 
 glm::vec3 Scene::Trace(const Ray& ray)
 {
@@ -57,6 +57,11 @@ glm::vec3 Scene::Trace(const Ray& ray)
 
 	// get color from ray
 	return (hit) ? record.color : GetSkyColor(ray);
+}
+
+void Scene::AddObjct(std::unique_ptr<Object> object)
+{
+	m_objects.push_back(std::move(object));
 }
 
 glm::vec3 Scene::GetSkyColor(const Ray& ray) const

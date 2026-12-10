@@ -12,7 +12,7 @@ struct Ray
 	const glm::vec3& GetOrigin() const { return origin; }
 	const glm::vec3& GetDirection() const { return direction; }
 
-	glm::vec3 at(float t) const { return *this * t; }
+	glm::vec3 At(float t) const { return *this * t; }
 	glm::vec3 operator * (float t) const { return origin + (direction * t); }
 };
 

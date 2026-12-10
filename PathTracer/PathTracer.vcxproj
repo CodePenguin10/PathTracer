@@ -157,6 +157,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Source\FrameBuffer.h" />
+    <ClInclude Include="..\Source\Ray.h" />
     <ClInclude Include="..\Source\Renderer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

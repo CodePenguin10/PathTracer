@@ -1,4 +1,5 @@
 #include "Renderer.h"
+#include "Ray.h"
 #include "Framebuffer.h"
 
 #include <cstdlib>
@@ -9,6 +10,10 @@ int main(int argc, char* argv[])
     constexpr int HEIGHT = 600;
 
     Renderer renderer;
+
+    Ray ray;
+
+    ray * 5.0f;
 
     if (!renderer.Initialize("Path Tracer", WIDTH, HEIGHT))
     {

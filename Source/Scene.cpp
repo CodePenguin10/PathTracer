@@ -3,6 +3,7 @@
 #include "FrameBuffer.h"
 #include "Camera.h"
 #include "Ray.h"
+#include "Random.h"
 
 void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
 {
@@ -18,7 +19,7 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
 			for (size_t i = 0; i < numSamples; i++)
 			{
 				// get a random location within the pixel for this sample
-				glm::vec2 offset{ Random::getFloat(), Random::GetFloat() };
+				glm::vec2 offset{ Random::GetFloat(), Random::GetFloat() };
 
 				// convert pixels to normalized uv coordinates
 				float u = (x + 0.5f) / framebuffer.GetWidth();

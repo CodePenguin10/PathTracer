@@ -27,9 +27,9 @@ int main(int argc, char* argv[])
     Scene scene;
 
     scene.AddObjct(std::make_unique<Sphere>(glm::vec3{ 0, 0, -5 }, 1.0f, glm::vec3{ 1, 0, 0 }));
-    //scene.AddObjct(std::make_unique<Sphere>(glm::vec3{ -2, 0, -7 }, 2.0f, glm::vec3{ 0, 1, 0 }));
-    //scene.AddObjct(std::make_unique<Sphere>(glm::vec3{ 2, 0, -3 }, 1.0f, glm::vec3{ 0, 0, 1 }));
-    //scene.AddObjct(std::make_unique<Plane>(glm::vec3{ 0, -1, 0 }, glm::vec3{ 0, 1, 0 }, glm::vec3{ 0, 1, 0}));
+    scene.AddObjct(std::make_unique<Sphere>(glm::vec3{ -2, 0, -7 }, 2.0f, glm::vec3{ 0, 1, 0 }));
+    scene.AddObjct(std::make_unique<Sphere>(glm::vec3{ 2, 0, -3 }, 1.0f, glm::vec3{ 0, 0, 1 }));
+    scene.AddObjct(std::make_unique<Plane>(glm::vec3{ 0, -1, 0 }, glm::vec3{ 0, 1, 0 }, glm::vec3{ 0, 1, 0}));
 
     // render the scene into the framebuffer
     scene.Render(framebuffer, camera, 8);

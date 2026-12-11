@@ -42,7 +42,7 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
 }
 
 
-glm::vec3 Scene::Trace(const Ray& ray, int depth)
+glm::vec3 Scene::Trace(const Ray& ray, size_t depth)
 {
 	if (depth == 0) return { 0.0f, 0.0f, 0.0f };
 
@@ -50,6 +50,7 @@ glm::vec3 Scene::Trace(const Ray& ray, int depth)
 	HitRecord record;
 	bool hit = false;
 	float closest = std::numeric_limits<float>::infinity();
+
 	for (auto& object : m_objects)
 	{
 		if (object->Hit(ray, 0.01f, closest, record))
@@ -64,10 +65,11 @@ glm::vec3 Scene::Trace(const Ray& ray, int depth)
 	{
 		glm::vec3 attenuation;
 		Ray scatter;
+
 		if (record.material->Scatter(ray, record, attenuation, scatter))
 			return attenuation * Trace(scatter, depth - 1);
 
-		return glm::vec3{ 0.0f, 0.0f, 0.0f };
+		return record.material->GetEmission();
 	}
 
 	return GetSkyColor(ray);

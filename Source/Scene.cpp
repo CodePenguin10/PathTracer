@@ -30,7 +30,7 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
 				Ray ray = camera.GetRay(uv);
 
 				// get color from ray
-				color += Trace(ray);
+				color += Trace(ray, 5);
 			}
 
 			// average the accumulated sample colors
@@ -42,8 +42,11 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
 }
 
 
-glm::vec3 Scene::Trace(const Ray& ray)
+glm::vec3 Scene::Trace(const Ray& ray, int depth)
 {
+	if (depth == 0) return { 0.0f, 0.0f, 0.0f };
+
+	// find the closest object intersected by this ray
 	HitRecord record;
 	bool hit = false;
 	float closest = std::numeric_limits<float>::infinity();
@@ -57,10 +60,20 @@ glm::vec3 Scene::Trace(const Ray& ray)
 	}
 
 	// get color from ray
-	return (hit) ? record.color : GetSkyColor(ray);
+	if (hit)
+	{
+		glm::vec3 attenuation;
+		Ray scatter;
+		if (record.material->Scatter(ray, record, attenuation, scatter))
+			return attenuation * Trace(scatter, depth - 1);
+
+		return glm::vec3{ 0.0f, 0.0f, 0.0f };
+	}
+
+	return GetSkyColor(ray);
 }
 
-void Scene::AddObjct(std::unique_ptr<Object> object)
+void Scene::AddObject(std::unique_ptr<Object> object)
 {
 	m_objects.push_back(std::move(object));
 }
@@ -72,7 +85,7 @@ glm::vec3 Scene::GetSkyColor(const Ray& ray) const
 	float t = (direction.y + 1.0f) * 0.5f;
 
 	glm::vec3 white{ 1.0f, 1.0f, 1.0f };
-	glm::vec3 blue{ 0.0f, 0.0f, 1.0f };
+	glm::vec3 blue{ 0.0f, 0.25f, 1.0f };
 
 	return glm::mix(white, blue, t);
 }

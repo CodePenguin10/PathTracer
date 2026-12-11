@@ -16,10 +16,10 @@ public:
 	Scene() = default;
 
 	void Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples = 1);
-	void AddObjct(std::unique_ptr<Object> object);
+	void AddObject(std::unique_ptr<Object> object);
 
 private:
-	glm::vec3 Trace(const Ray& ray);
+	glm::vec3 Trace(const Ray& ray, int depth);
 
 	glm::vec3 GetSkyColor(const Ray& ray) const;
 

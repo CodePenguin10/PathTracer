@@ -3,12 +3,15 @@
 
 bool Plane::Hit(const Ray& ray, float tMin, float tMax, HitRecord& hit) const
 {
-	float t = 0.0f;
+	float t;
+	// Check ray intersection, returns true if ray intersects, t is distance to intersection
 	if (!Intersection::RayPlane(ray, m_position, m_normal, tMin, tMax, t)) return false;
 
+	// set hit parameters
+	hit.t = t;
 	hit.point = ray.At(t);
 	hit.normal = m_normal;
 	hit.color = m_color;
 
-	return false;
+	return true;
 }

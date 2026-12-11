@@ -15,8 +15,8 @@ void Camera::CalculateViewport()
     float viewportHeight = 2.0f;
     float viewportWidth = viewportHeight * m_aspectRatio;
 
-    m_horizontal = m_right + viewportWidth;
-    m_horizontal = m_up * viewportHeight;
+    m_horizontal = m_right * viewportWidth;
+    m_vertical = m_up * viewportHeight;
     
     m_lowerLeft = m_eye + m_forward - (m_horizontal * 0.5f) - (m_vertical * 0.5f);
 }

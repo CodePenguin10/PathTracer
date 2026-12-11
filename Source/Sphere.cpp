@@ -1,6 +1,5 @@
 #include "Sphere.h"
 #include "Intersection.h"
-#include "Sphere.h"
 
 bool Sphere::Hit(const Ray& ray, float tMin, float tMax, HitRecord& hit) const
 {
